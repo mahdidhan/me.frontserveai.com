@@ -1,0 +1,26 @@
+% Résumé for Canada, Australia and similar markets: no photo, no personal details.
+% Build: see README.md (LuaLaTeX).
+\documentclass[11pt, a4paper]{awesome-cv}
+\usepackage{tikz}
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+\colorlet{awesome}{awesome-skyblue}
+\setbool{acvSectionColorHighlight}{true}
+% Source Sans 3 for the header too, as in the earlier versions.
+\renewcommand*{\headerfont}{\sffamily}
+\renewcommand*{\headerfontlight}{\sffamily\fontseries{l}\selectfont}
+\hypersetup{pdftitle={Mahdi Hamed - Résumé}, pdfauthor={Mahdi Hamed}}
+% Entry positions in caps, as in the earlier versions.
+\renewcommand*{\entrypositionstyle}[1]{{\fontsize{8pt}{1em}\bodyfont\color{graytext}\MakeUppercase{#1}}}
+\input{header.tex}
+\pagestyle{empty}
+
+\begin{document}
+\makeheadercentered{Amman, Jordan\enspace·\enspace Open to relocation to Canada and Australia}
+
+\input{sections/summary.tex}
+\input{sections/skills.tex}
+\input{sections/experience.tex}
+\input{sections/projects.tex}
+\input{sections/education.tex}
+\input{sections/certifications.tex}
+\end{document}

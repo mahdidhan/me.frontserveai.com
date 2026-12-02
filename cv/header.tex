@@ -1,0 +1,47 @@
+% Shared header pieces. The two documents differ only in the photo and the
+% relocation line, so each sets \cvaddress and picks \makeheadercentered or
+% \makeheaderphoto.
+\newcommand*{\cvname}{%
+  {\fontsize{34pt}{1em}\bodyfontlight\color{graytext}Mahdi}\hspace{0.4em}%
+  {\fontsize{34pt}{1em}\bodyfont\bfseries\color{text}Hamed}}
+\newcommand*{\cvposition}{%
+  {\fontsize{8pt}{1em}\bodyfont\color{awesome}SOFTWARE ARCHITECT\enspace|\enspace SENIOR .NET, AZURE \& AI ENGINEER}}
+\newcommand*{\cvsep}{\enspace\textbar\enspace}
+\newcommand*{\cvcontacts}{%
+  {\fontsize{7.4pt}{1em}\bodyfont\color{text}%
+  \href{tel:+962782713481}{+962 78 271 3481}\cvsep
+  \href{mailto:mahdidhan@gmail.com}{mahdidhan@gmail.com}\cvsep
+  \href{https://www.linkedin.com/in/mahdihamed}{linkedin.com/in/mahdihamed}\cvsep
+  \href{https://me.frontserveai.com}{me.frontserveai.com}}}
+\newcommand*{\cvaddressline}[1]{%
+  {\fontsize{8.4pt}{1em}\bodyfontlight\itshape\color{graytext}#1}}
+
+% Name, title, address and contacts, centred (no photo).
+\newcommand*{\makeheadercentered}[1]{%
+  \begin{center}
+    \cvname\\[2.2mm]
+    \cvposition\\[1.6mm]
+    \cvaddressline{#1}\\[1.8mm]
+    \cvcontacts
+  \end{center}
+  \vspace{1mm}}
+
+% Round photo on the left, the same lines beside it.
+\newcommand*{\makeheaderphoto}[1]{%
+  \begin{minipage}[c]{4.3cm}
+    \begin{tikzpicture}
+      \begin{scope}
+        \clip (0,0) circle (2cm);
+        \node at (0,0) {\includegraphics[width=4cm]{photo.jpg}};
+      \end{scope}
+      \draw[line width=0.8pt, color=text] (0,0) circle (2cm);
+    \end{tikzpicture}%
+  \end{minipage}%
+  \begin{minipage}[c]{\textwidth-4.3cm}
+    \raggedright
+    \cvname\\[2.2mm]
+    \cvposition\\[1.6mm]
+    \cvaddressline{#1}\\[1.8mm]
+    \cvcontacts
+  \end{minipage}
+  \vspace{4mm}}

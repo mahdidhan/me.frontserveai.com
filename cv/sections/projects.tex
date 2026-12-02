@@ -1,0 +1,34 @@
+% Starts page 2, so the heading never sits alone at the bottom of page 1.
+\newpage
+\cvsection{Projects}
+\begin{cventries}
+  \cventry
+    {Founder}
+    {FrontServe AI: voice AI order-taker}
+    {\href{https://frontserveai.com}{frontserveai.com}}
+    {Oct 2026 – Present}
+    {
+      \begin{cvitems}
+        \item {Built a voice AI order-taker for cafés and quick-service restaurants that takes orders in Arabic, English or a mix of both. It is ready for its first stores, with a public demo.}
+        \item {Designed a FastAPI service where code drives the conversation and an order engine sets every price: one LLM call understands each message and one phrases the reply, with models swappable per store (Claude, GPT or a local Qwen).}
+        \item {Built hybrid menu search on PostgreSQL (pgvector embeddings plus trigram search, merged with reciprocal rank fusion), and chose speech providers through a bake-off on real Jordanian Arabic recordings.}
+        \item {Set up quality gates: an LLM eval suite of conversation scenarios replayed against the live model, pytest and strict mypy.}
+      \end{cvitems}
+    }
+  \vspace{1mm}
+  \cventry
+    {Sole developer, published under FrontServe AI}
+    {Jaddid and Midhana: Flutter apps on the App Store and Google Play}
+    {}
+    {Oct 2026}
+    {
+      \begin{cvitems}
+        \item {\textbf{Jaddid}: an Arabic-first subscription tracker, offline and local-only, with renewal and free-trial reminders, home-screen widgets and a one-time Pro purchase through RevenueCat. 250+ automated tests.}
+        \item {\textbf{Midhana}: a privacy-first prayer times and adhan app. Times are computed on the phone and checked against official timetables from 8 countries; the Android app requests no internet access.}
+      \end{cvitems}
+    }
+\end{cventries}
+\begin{cvskills}
+  \cvskill{First Chance}{Founder and Product Owner. Car buying and rental platform built with Flutter and ASP.NET Core; led product strategy, architecture and deployment (since closed).}
+  \cvskill{Automate}{Lead Mobile Developer. Taxi and towing platform built with Flutter and NestJS, covering the mobile apps and backend integrations.}
+\end{cvskills}

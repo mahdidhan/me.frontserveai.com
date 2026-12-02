@@ -79,7 +79,7 @@ export const portfolio: PortfolioData = {
       company: "FrontServe AI",
       companyUrl: "https://frontserveai.com",
       role: "Founder & CEO",
-      period: "2026 – Present",
+      period: "Oct 2026 – Present",
       location: "Amman, Jordan",
       scope:
         "I founded FrontServe AI and design, build and ship its products: an AI order-taker for counters in Jordan and the wider Arabic-speaking market, and two Arabic-first mobile apps.",
@@ -132,7 +132,7 @@ export const portfolio: PortfolioData = {
           value: "−30%",
           label: "deployment time after rebuilding CI/CD in Azure DevOps",
         },
-        { value: "60%", label: "improvement in response times" },
+        { value: "8", label: "engineers led in the Philippines" },
       ],
       highlights: [
         "Delivered CyberShield front-end v3 (Vue 3, TypeScript) and refactored the ASP.NET Core microservices, database layer and Helm charts.",
@@ -155,9 +155,15 @@ export const portfolio: PortfolioData = {
       location: "Amman, Jordan",
       scope:
         "I ran the Technical Support portal (an ASP.NET monolith with React and TypeScript), covering development, releases and support, until my promotion.",
-      outcomes: [],
+      outcomes: [
+        {
+          value: "60%",
+          label:
+            "faster API responses: Redis caching, SQL tuning, pagination, lazy loading and refactoring",
+        },
+      ],
       highlights: [
-        "Introduced Azure Cache for Redis across the whole system, for much faster API responses.",
+        "Introduced Azure Cache for Redis across the whole system.",
         "Tuned SQL queries and indexes, removing lag across most pages.",
         "Built integrations with Microsoft Entra ID, Microsoft security services and Azure.",
         "Added server-side pagination and lazy loading to the slowest pages.",
@@ -268,7 +274,7 @@ export const portfolio: PortfolioData = {
         ],
         outcomes: [
           "Deployment time down 30% with Azure DevOps pipelines.",
-          "Response times improved by 60%.",
+          "Front-end v3 delivered in Vue 3 and TypeScript.",
           "Support mailboxes ingested automatically through Microsoft Graph.",
         ],
         diagram: "cybershield",
