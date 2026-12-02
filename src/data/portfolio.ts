@@ -323,7 +323,7 @@ export const portfolio: PortfolioData = {
       ],
       tech: ["Flutter", "Riverpod", "Drift (SQLite)", "RevenueCat"],
       pricing: "Free, with a one-time Pro purchase",
-      released: "Nov 2026",
+      released: "Oct 2026",
       website: "https://jaddid.frontserveai.com",
       appStore: "https://apps.apple.com/app/id6834400200",
       googlePlay:
@@ -342,7 +342,7 @@ export const portfolio: PortfolioData = {
       ],
       tech: ["Flutter", "Riverpod", "adhan_dart", "WidgetKit"],
       pricing: "Free, no ads",
-      released: "Nov 2026",
+      released: "Oct 2026",
       website: "https://midhana.frontserveai.com",
       appStore: "https://apps.apple.com/app/id6833654943",
       googlePlay:
