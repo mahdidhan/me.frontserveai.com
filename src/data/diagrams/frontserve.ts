@@ -437,7 +437,7 @@ export const frontserve = defineDiagram({
   figure: "Fig. 1",
   name: "FrontServe AI, simplified",
   caption:
-    "FrontServe AI, the AI order-taker I'm building for counters in Jordan. The model understands the customer; code sets every price.",
+    "FrontServe AI, the AI order-taker I built for counters in Jordan. The model understands the customer; code sets every price.",
   traceLabel: "Trace an order",
   groups: groupContent,
   nodes: nodeContent,

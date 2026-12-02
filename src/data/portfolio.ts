@@ -10,28 +10,27 @@ export const portfolio: PortfolioData = {
     url: "https://frontserveai.com",
   },
   tagline:
-    "I'm building FrontServe AI, a voice order-taker that understands Arabic and English.",
+    "I built FrontServe AI, a voice order-taker that understands Arabic and English.",
   intro:
-    "It takes orders at the counter for cafés, bakeries, juice bars and quick-service restaurants. I'm also a Software Architect at Wizard AI, where I lead cloud platforms on Azure, based in Amman, Jordan.",
+    "It takes orders at the counter for cafés, bakeries and quick-service restaurants, and it's ready for its first stores. I've also shipped two Arabic-first apps, and by day I'm a Software Architect at Wizard AI in Amman, Jordan.",
   availability:
     "Open to senior, lead, architect, AI engineering and cloud roles",
   impact: [
-    { value: "ar + en", label: "orders in Arabic, English or a mix of both" },
-    { value: "2", label: "model calls per turn: understand, then reply" },
+    { value: "3", label: "products built and shipped under FrontServe AI" },
+    { value: "ar + en", label: "voice orders in Arabic, English or a mix" },
     {
-      value: "100%",
-      label:
-        "of prices and totals come from the store's own menu, never from the AI",
+      value: "40",
+      label: "customer tenants on CyberShield, which I architect",
     },
     { value: "5+", label: "years building enterprise SaaS on .NET and Azure" },
   ],
-  lede: "I build software that real businesses run on: an AI order-taker for counters in Jordan, and a 24/7 security platform for 40 customer tenants.",
+  lede: "I build software that businesses and people run on: an AI order-taker for counters, two Arabic-first mobile apps, and a 24/7 security platform for 40 customer tenants.",
   summary: [
-    "I'm the founder and CEO of FrontServe AI, an AI order-taker for cafés, bakeries, juice bars and quick-service restaurants in Jordan and the wider Arabic-speaking market. It has a public demo and is looking for its first pilot stores.",
+    "I'm the founder and CEO of FrontServe AI. Its lead product is a voice order-taker for cafés, bakeries, juice bars and quick-service restaurants in Jordan and the wider Arabic-speaking market: built, with a public demo, and ready to sell. FrontServe AI also publishes Jaddid, a subscription tracker, and Midhana, a privacy-first prayer times app, both live on the App Store and Google Play.",
     "I'm also a software architect with 5+ years building enterprise SaaS on ASP.NET Core and Azure. At Wizard AI I own the architecture and delivery of CyberShield, a 24/7 security operations platform, and lead a team of 8 engineers in the Philippines.",
   ],
   facts: [
-    { value: "40", label: "Customer tenants on CyberShield" },
+    { value: "2", label: "Apps live on the App Store and Google Play" },
     { value: "8", label: "Engineers I lead at Wizard AI" },
     { value: "−30%", label: "Deployment time after my CI/CD rebuild" },
   ],
@@ -65,15 +64,17 @@ export const portfolio: PortfolioData = {
       ],
     },
     {
-      name: "Building now",
-      summary: "On FrontServe AI, my own product",
+      name: "My own products",
+      summary: "FrontServe AI, Jaddid and Midhana",
       items: [
         { name: "Python, FastAPI, Pydantic", usedIn: "FrontServe AI" },
         { name: "LLMs: Claude, GPT, Qwen", usedIn: "FrontServe AI" },
         { name: "RAG, pgvector, hybrid search", usedIn: "FrontServe AI" },
         { name: "Speech-to-text, text-to-speech", usedIn: "FrontServe AI" },
         { name: "LLM evals", usedIn: "FrontServe AI" },
-        { name: "Agentic AI", usedIn: "DeepLearning.AI" },
+        { name: "Flutter, Riverpod", usedIn: "Jaddid, Midhana" },
+        { name: "Drift (SQLite), offline-first", usedIn: "Jaddid" },
+        { name: "RevenueCat in-app purchases", usedIn: "Jaddid Pro" },
       ],
     },
   ],
@@ -85,19 +86,20 @@ export const portfolio: PortfolioData = {
       period: "2026 – Present",
       location: "Amman, Jordan",
       scope:
-        "I founded FrontServe AI and design and build the product: an AI order-taker for counters in Jordan and the wider Arabic-speaking market.",
+        "I founded FrontServe AI and design, build and ship its products: an AI order-taker for counters in Jordan and the wider Arabic-speaking market, and two Arabic-first mobile apps.",
       outcomes: [
         {
-          value: "Demo",
-          label: "public demo live, looking for the first pilot stores",
+          value: "Built",
+          label: "AI order-taker ready to sell, with a public demo",
+        },
+        {
+          value: "2",
+          label:
+            "apps live on the App Store and Google Play: Jaddid and Midhana",
         },
         {
           value: "ar + en",
           label: "spoken orders in Arabic, English or a mix of both",
-        },
-        {
-          value: "1",
-          label: "suggestion at a time, based on the owner's rules",
         },
       ],
       highlights: [
@@ -105,6 +107,7 @@ export const portfolio: PortfolioData = {
         "Built hybrid menu retrieval on PostgreSQL: pgvector with bge-m3 embeddings plus pg_trgm trigram search, merged with reciprocal rank fusion.",
         "Made models and voices swappable per store, and chose speech providers through a bake-off on real Jordanian Arabic recordings.",
         "Set up quality checks: strict mypy, pytest, and an eval suite of YAML conversation scenarios replayed against the live model.",
+        "Built and shipped Jaddid and Midhana in Flutter: Arabic-first with full RTL, offline, no account, taken from written spec through App Store and Google Play review.",
       ],
       tech: [
         "Python",
@@ -113,6 +116,7 @@ export const portfolio: PortfolioData = {
         "pgvector",
         "Claude Haiku 5.5",
         "Next.js",
+        "Flutter",
       ],
     },
     {
@@ -228,7 +232,7 @@ export const portfolio: PortfolioData = {
       role: "Founder & CEO",
       period: "2026 – now",
       ownership: "personal",
-      status: "in-progress",
+      status: "launched",
       description:
         "An AI order-taker for the counter at cafés, bakeries, juice bars and quick-service restaurants in Jordan and the wider Arabic-speaking market.",
       caseStudy: {
@@ -244,7 +248,7 @@ export const portfolio: PortfolioData = {
         resultsHeading: "Where it stands",
         figureHref: "#hero",
         outcomes: [
-          "In development, with a public demo live. Looking for its first pilot stores.",
+          "Built and ready to sell, with a public demo live. Development continues as stores come on board.",
           "Speech providers chosen through a bake-off on real Jordanian Arabic recordings.",
           "Strict mypy, pytest, and an eval suite of YAML conversation scenarios replayed against the live model.",
         ],
@@ -318,6 +322,46 @@ export const portfolio: PortfolioData = {
       description:
         "A taxi and towing platform. I led the Flutter mobile apps and their NestJS backend integrations.",
       tech: ["Flutter", "NestJS", "REST APIs"],
+    },
+  ],
+  apps: [
+    {
+      name: "Jaddid",
+      nameAr: "جدّد",
+      meaning: "renew",
+      description:
+        "A subscription tracker that warns you before anything renews: Netflix, Shahid, Anghami, your gym or your internet bill, in one list with a monthly total in your own currency.",
+      highlights: [
+        "A catalog of 127 services, global and MENA, with reminders before renewals and before free trials end.",
+        "Offline and local-only. Amounts are stored as integer thousandths, so 3-decimal currencies like JOD and KWD stay exact.",
+        "Home-screen widgets, an app lock, and a one-time Pro purchase through RevenueCat. Over 250 automated tests.",
+      ],
+      tech: ["Flutter", "Riverpod", "Drift (SQLite)", "RevenueCat"],
+      pricing: "Free, with a one-time Pro purchase",
+      released: "Nov 2026",
+      website: "https://jaddid.frontserveai.com",
+      appStore: "https://apps.apple.com/app/id6834400200",
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.frontserveai.jaddid",
+    },
+    {
+      name: "Midhana",
+      nameAr: "مئذنة",
+      meaning: "minaret",
+      description:
+        "A privacy-first adhan app: accurate prayer times, an adhan that arrives on time, Qibla and home-screen widgets. No account, no ads, no tracking.",
+      highlights: [
+        "Prayer times computed on the phone, checked against official timetables from 8 countries.",
+        "Your location never leaves the phone: the Android app doesn't even request internet access.",
+        "The adhan fires with the phone locked and after a reboot. Widgets on Android and iPhone (WidgetKit).",
+      ],
+      tech: ["Flutter", "Riverpod", "adhan_dart", "WidgetKit"],
+      pricing: "Free, no ads",
+      released: "Nov 2026",
+      website: "https://midhana.frontserveai.com",
+      appStore: "https://apps.apple.com/app/id6833654943",
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.frontserveai.midhana",
     },
   ],
   certificationProviders: [

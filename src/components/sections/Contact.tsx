@@ -37,7 +37,7 @@ export function Contact() {
         </h2>
         <p className="mt-4 max-w-[52ch] text-lg text-inverse-muted">
           {portfolio.availability}. Running a café or restaurant in Jordan?
-          FrontServe AI is looking for its first pilot stores. Email is the
+          FrontServe AI is ready to take orders at your counter. Email is the
           fastest way to reach me.
         </p>
 

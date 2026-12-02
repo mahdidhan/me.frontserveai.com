@@ -4,21 +4,24 @@ import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { DiagramExplorer } from "@/components/ui/DiagramExplorer";
 import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/types/portfolio";
+import type { Project, ShippedApp } from "@/types/portfolio";
 import { ExternalLink } from "lucide-react";
 
 const linkClass =
   "inline-flex items-center gap-1 text-cobalt underline-offset-4 hover:underline";
 
-/** "Company project", "Personal, in progress", "Personal, closed". */
+/** "Company project", "Own product, launched", "Own product, closed". */
 function projectLabel(project: Project) {
   const status = {
     live: "live",
+    launched: "launched",
     "in-progress": "in progress",
     closed: "closed",
   } as const;
   if (project.ownership === "company") return "Company project";
-  return project.status ? `Personal, ${status[project.status]}` : "Personal";
+  return project.status
+    ? `Own product, ${status[project.status]}`
+    : "Own product";
 }
 
 function ProjectLinks({ project }: { project: Project }) {
@@ -137,6 +140,99 @@ function CaseFile({ project, index }: { project: Project; index: number }) {
   );
 }
 
+function AppLinks({ app }: { app: ShippedApp }) {
+  const links = [
+    { href: app.appStore, label: "App Store" },
+    { href: app.googlePlay, label: "Google Play" },
+    { href: app.website, label: "Website" },
+  ];
+  return (
+    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {links.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          {link.label}
+          <span className="sr-only"> for {app.name}</span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** FrontServe AI's mobile apps, side by side in two ruled columns. */
+function ShippedApps() {
+  const apps = portfolio.apps;
+  if (apps.length === 0) return null;
+
+  return (
+    <section aria-labelledby="apps-title">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h3
+          id="apps-title"
+          className="text-[clamp(1.5rem,3vw,2rem)] leading-none font-bold tracking-[-0.02em] font-stretch-125%"
+        >
+          Shipped apps
+        </h3>
+        <p className="text-sm text-graphite">
+          Published by FrontServe AI, live on the App Store and Google Play
+        </p>
+      </div>
+
+      <div className="mt-6 grid border-t border-ink md:grid-cols-2">
+        {apps.map((app, i) => (
+          <article
+            key={app.name}
+            aria-labelledby={`app-${i}-title`}
+            className={cn(
+              "pt-4 md:pr-6",
+              i > 0 &&
+                "mt-8 border-t border-rule pt-6 md:mt-0 md:border-t-0 md:border-l md:pt-4 md:pl-6",
+            )}
+          >
+            <h4
+              id={`app-${i}-title`}
+              className="flex flex-wrap items-baseline gap-x-3 text-2xl font-bold tracking-tight font-stretch-118%"
+            >
+              {app.name}
+              <span
+                lang="ar"
+                dir="rtl"
+                className="text-xl font-semibold text-graphite"
+              >
+                {app.nameAr}
+              </span>
+            </h4>
+            <p className="mt-1 text-sm text-graphite">
+              “{app.meaning}” · {app.pricing} · since {app.released}
+            </p>
+            <p className="mt-3">{app.description}</p>
+            <ul className="mt-4 space-y-2 border-t border-rule pt-3 text-sm">
+              {app.highlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden className="text-graphite">
+                    –
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-graphite">
+              Stack: {app.tech.join(", ")}
+            </p>
+            <AppLinks app={app} />
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Projects() {
   const projects = portfolio.projects.filter((project) => !project.draft);
   const caseFiles = projects.filter((project) => project.caseStudy);
@@ -149,9 +245,14 @@ export function Projects() {
       meta="The main ones in depth, the rest in brief"
       band
     >
+      {/* FrontServe AI's case file, then its shipped apps, then the rest. */}
       <div className="space-y-16">
-        {caseFiles.map((project, index) => (
-          <CaseFile key={project.title} project={project} index={index} />
+        {caseFiles.slice(0, 1).map((project) => (
+          <CaseFile key={project.title} project={project} index={0} />
+        ))}
+        <ShippedApps />
+        {caseFiles.slice(1).map((project, index) => (
+          <CaseFile key={project.title} project={project} index={index + 1} />
         ))}
       </div>
 

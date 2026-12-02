@@ -22,7 +22,7 @@ export interface Experience {
   tech?: string[];
 }
 
-export type ProjectStatus = "live" | "in-progress" | "closed";
+export type ProjectStatus = "live" | "launched" | "in-progress" | "closed";
 
 export interface CaseStudy {
   /** Optional one-paragraph intro under the title. */
@@ -55,6 +55,26 @@ export interface Project {
   website?: string;
   /** Not rendered until the content is filled in. */
   draft?: boolean;
+}
+
+/** A shipped mobile app, shown under "Shipped apps" in Projects. */
+export interface ShippedApp {
+  name: string;
+  /** Arabic name, rendered with lang="ar" dir="rtl". */
+  nameAr: string;
+  /** What the name means, e.g. "renew". */
+  meaning: string;
+  description: string;
+  /** Three short, factual proof points. */
+  highlights: string[];
+  tech: string[];
+  /** e.g. "Free, with a one-time Pro purchase". */
+  pricing: string;
+  /** When it reached the stores, e.g. "Nov 2026". */
+  released: string;
+  website: string;
+  appStore: string;
+  googlePlay: string;
 }
 
 export interface StackItem {
@@ -126,6 +146,8 @@ export interface PortfolioData {
   stack: StackTier[];
   experience: Experience[];
   projects: Project[];
+  /** Mobile apps shipped under FrontServe AI. */
+  apps: ShippedApp[];
   certificationProviders: CertificationProvider[];
   certifications: Certification[];
   education: Education[];
