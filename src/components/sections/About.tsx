@@ -31,24 +31,6 @@ export function About() {
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </div>
-
-          <dl className="mt-8 grid border-t border-rule sm:grid-cols-3">
-            {portfolio.facts.map((fact, i) => (
-              <div
-                key={fact.label}
-                className={
-                  i === 0
-                    ? "pt-4 sm:pr-4"
-                    : "mt-4 border-t border-rule pt-4 sm:mt-0 sm:border-t-0 sm:border-l sm:pr-4 sm:pl-4"
-                }
-              >
-                <dt className="text-sm text-graphite">{fact.label}</dt>
-                <dd className="mt-0.5 text-lg font-semibold font-stretch-112% tabular-nums">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </Section>

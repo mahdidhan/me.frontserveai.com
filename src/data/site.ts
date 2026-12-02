@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Mahdi Hamed",
   title: "Mahdi Hamed - Portfolio",
   description:
-    "Founder & CEO of FrontServe AI: a voice order-taker for cafés and restaurants that understands Arabic and English, plus the Jaddid and Midhana apps. Software Architect with 5+ years building enterprise SaaS on Azure and ASP.NET Core.",
+    "Software Architect with 5+ years building enterprise SaaS on Azure and ASP.NET Core, leading CyberShield at Wizard AI. Founder & CEO of FrontServe AI: a voice order-taker that understands Arabic and English, plus the Jaddid and Midhana apps.",
   url: "https://me.frontserveai.com",
   resumePath: "/Mahdi-Hamed-Resume.pdf",
   keywords: [

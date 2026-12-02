@@ -36,9 +36,7 @@ export function Contact() {
           Building something, or need an architect?
         </h2>
         <p className="mt-4 max-w-[52ch] text-lg text-inverse-muted">
-          {portfolio.availability}. Running a café or restaurant in Jordan?
-          FrontServe AI is ready to take orders at your counter. Email is the
-          fastest way to reach me.
+          {portfolio.availability}. Email is the fastest way to reach me.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -15,7 +15,7 @@ export interface Experience {
   location: string;
   /** One sentence on what the role covers, shown above the outcomes. */
   scope: string;
-  /** Up to three results, set in large numerals. */
+  /** Up to three results, set in large numerals. Leave empty when there are no real numbers. */
   outcomes: Metric[];
   /** Remaining detail, shown behind "More detail". */
   highlights: string[];
@@ -128,7 +128,9 @@ export interface PortfolioData {
   name: string;
   title: string;
   location: string;
-  /** Role line under the name in the hero: "Founder & CEO, FrontServe AI", with the company linked. */
+  /** Day job, shown first in the hero's role line. */
+  dayRole: { title: string; company: string };
+  /** Founder role: second in the hero's role line, linked in the footer and Contact. */
   role: { title: string; company: string; url: string };
   /** Hero headline. */
   tagline: string;
@@ -141,8 +143,6 @@ export interface PortfolioData {
   /** Large opening line of the profile section. */
   lede: string;
   summary: string[];
-  /** Small facts under the profile summary. Should not repeat `impact`. */
-  facts: Metric[];
   stack: StackTier[];
   experience: Experience[];
   projects: Project[];

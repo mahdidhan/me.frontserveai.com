@@ -34,7 +34,7 @@ export function Experience() {
 
   return (
     <Section id="experience" title="Experience" meta={`${firstYear} to now`}>
-      <ol className="space-y-14">
+      <ol className="space-y-12">
         {groups.map((group) => (
           <li key={group.company}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -55,7 +55,7 @@ export function Experience() {
               <p className="text-sm text-graphite">{group.location}</p>
             </div>
 
-            <ol className="mt-5 space-y-10 border-l border-rule">
+            <ol className="mt-5 space-y-8 border-l border-rule">
               {group.roles.map((job) => {
                 const isCurrent = job.period.includes("Present");
                 return (
@@ -77,44 +77,30 @@ export function Experience() {
                     </div>
                     <p className="mt-2 max-w-[64ch]">{job.scope}</p>
 
-                    <ul className="mt-5 grid border-y border-rule md:grid-cols-3">
-                      {job.outcomes.map((outcome, i) => (
-                        <li
-                          key={outcome.label}
-                          className={cn(
-                            "flex flex-col gap-1.5 py-4 md:pr-4",
-                            i > 0 &&
-                              "border-t border-rule md:border-t-0 md:border-l md:pl-4",
-                          )}
-                        >
-                          <span className="text-[1.65rem] leading-none font-bold tracking-[-0.02em] font-stretch-125% tabular-nums">
-                            {outcome.value}
-                          </span>
-                          <span className="text-sm leading-snug text-graphite">
-                            {outcome.label}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {job.tech && (
-                      <ul
-                        aria-label={`Technology used as ${job.role}`}
-                        className="mt-4 flex flex-wrap gap-1.5"
-                      >
-                        {job.tech.map((tech) => (
+                    {job.outcomes.length > 0 && (
+                      <ul className="mt-5 grid border-y border-rule md:grid-cols-3">
+                        {job.outcomes.map((outcome, i) => (
                           <li
-                            key={tech}
-                            className="rounded-sm border border-rule px-2 py-0.5 text-xs text-graphite"
+                            key={outcome.label}
+                            className={cn(
+                              "flex flex-col gap-1.5 py-4 md:pr-4",
+                              i > 0 &&
+                                "border-t border-rule md:border-t-0 md:border-l md:pl-4",
+                            )}
                           >
-                            {tech}
+                            <span className="text-[1.65rem] leading-none font-bold tracking-[-0.02em] font-stretch-125% tabular-nums">
+                              {outcome.value}
+                            </span>
+                            <span className="text-sm leading-snug text-graphite">
+                              {outcome.label}
+                            </span>
                           </li>
                         ))}
                       </ul>
                     )}
 
                     {job.highlights.length > 0 && (
-                      <details className="group mt-4">
+                      <details className="group mt-3">
                         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm text-cobalt underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
                           <span
                             aria-hidden
@@ -135,6 +121,11 @@ export function Experience() {
                             <li key={i}>{highlight}</li>
                           ))}
                         </ul>
+                        {job.tech && (
+                          <p className="mt-3 text-sm text-graphite">
+                            Stack: {job.tech.join(", ")}
+                          </p>
+                        )}
                       </details>
                     )}
                   </li>

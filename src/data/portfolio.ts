@@ -2,37 +2,33 @@ import type { PortfolioData } from "@/types/portfolio";
 
 export const portfolio: PortfolioData = {
   name: "Mahdi Hamed",
-  title: "Founder & CEO of FrontServe AI, and Software Architect",
+  title: "Software Architect, and Founder & CEO of FrontServe AI",
   location: "Amman, Jordan",
+  dayRole: { title: "Software Architect", company: "Wizard AI" },
   role: {
     title: "Founder & CEO",
     company: "FrontServe AI",
     url: "https://frontserveai.com",
   },
   tagline:
-    "I built FrontServe AI, a voice order-taker that understands Arabic and English.",
+    "I design software systems and ship them, from a 24/7 Azure platform to my own AI product.",
   intro:
-    "It takes orders at the counter for cafés, bakeries and quick-service restaurants, and it's ready for its first stores. I've also shipped two Arabic-first apps, and by day I'm a Software Architect at Wizard AI in Amman, Jordan.",
+    "At Wizard AI I own the architecture of CyberShield and lead 8 engineers. As founder of FrontServe AI I built a voice order-taker that understands Arabic and English, and shipped two apps to the App Store and Google Play.",
   availability:
     "Open to senior, lead, architect, AI engineering and cloud roles",
   impact: [
-    { value: "3", label: "products built and shipped under FrontServe AI" },
-    { value: "ar + en", label: "voice orders in Arabic, English or a mix" },
     {
       value: "40",
       label: "customer tenants on CyberShield, which I architect",
     },
+    { value: "8", label: "engineers I lead, with stakeholders in the UK" },
+    { value: "3", label: "products I built and shipped as a founder" },
     { value: "5+", label: "years building enterprise SaaS on .NET and Azure" },
   ],
-  lede: "I build software that businesses and people run on: an AI order-taker for counters, two Arabic-first mobile apps, and a 24/7 security platform for 40 customer tenants.",
+  lede: "I'm an architect who still ships. I like owning a system end to end: the design, the code, the pipeline, and the team building it.",
   summary: [
-    "I'm the founder and CEO of FrontServe AI. Its lead product is a voice order-taker for cafés, bakeries, juice bars and quick-service restaurants in Jordan and the wider Arabic-speaking market: built, with a public demo, and ready to sell. FrontServe AI also publishes Jaddid, a subscription tracker, and Midhana, a privacy-first prayer times app, both live on the App Store and Google Play.",
-    "I'm also a software architect with 5+ years building enterprise SaaS on ASP.NET Core and Azure. At Wizard AI I own the architecture and delivery of CyberShield, a 24/7 security operations platform, and lead a team of 8 engineers in the Philippines.",
-  ],
-  facts: [
-    { value: "2", label: "Apps live on the App Store and Google Play" },
-    { value: "8", label: "Engineers I lead at Wizard AI" },
-    { value: "−30%", label: "Deployment time after my CI/CD rebuild" },
+    "I've spent 5+ years building enterprise SaaS on ASP.NET Core and Azure, from client apps at Awael Technologies to owning CyberShield's architecture at Wizard AI, where I lead 8 engineers in the Philippines and work daily with stakeholders in the UK.",
+    "Alongside that I founded FrontServe AI, where I take products from a written spec to real users: an AI order-taker for cafés and restaurants, and two Arabic-first mobile apps. I'm based in Amman, Jordan, and work in Arabic and English.",
   ],
   stack: [
     {
@@ -159,22 +155,11 @@ export const portfolio: PortfolioData = {
       location: "Amman, Jordan",
       scope:
         "I ran the Technical Support portal (an ASP.NET monolith with React and TypeScript), covering development, releases and support, until my promotion.",
-      outcomes: [
-        {
-          value: "Redis",
-          label:
-            "caching across the whole system, for much faster API responses",
-        },
-        {
-          value: "SQL",
-          label: "query and index tuning that removed lag across most pages",
-        },
-        {
-          value: "Entra ID",
-          label: "integrations with Microsoft security services and Azure",
-        },
-      ],
+      outcomes: [],
       highlights: [
+        "Introduced Azure Cache for Redis across the whole system, for much faster API responses.",
+        "Tuned SQL queries and indexes, removing lag across most pages.",
+        "Built integrations with Microsoft Entra ID, Microsoft security services and Azure.",
         "Added server-side pagination and lazy loading to the slowest pages.",
         "Contributed to CI/CD pipelines, automated deployments and testing in Azure DevOps.",
       ],
@@ -239,18 +224,18 @@ export const portfolio: PortfolioData = {
         summary:
           "An AI order-taker for the counter at cafés, bakeries, juice bars and quick-service restaurants in Jordan and the wider Arabic-speaking market. Customers order out loud in Arabic, English or a mix of both, and it reads the order back before confirming.",
         problem:
-          "Counter orders come in spoken Arabic, English or both at once, against each store's own menu, stock and prices. The model has to understand the customer, but it must never be the one deciding a price, a total or whether something is in stock.",
+          "Customers order out loud in Arabic, English or both, against each store's own menu and prices. The model must understand them, but never decide a price, a total or what's in stock.",
         architecture: [
-          "Python 3.12 and FastAPI, with async SQLAlchemy 2 on PostgreSQL. Each store picks a model profile: Claude Haiku 5.5 by default, gpt-5-mini as fallback, or a local Qwen3 8B.",
-          "Two model calls per turn, one to understand the message and one to phrase the reply. Code drives the conversation, and the order engine sets every price, total and stock check.",
-          "Hybrid menu retrieval: pgvector with bge-m3 embeddings plus pg_trgm trigram search, merged with reciprocal rank fusion, falling back to trigram-only search.",
+          "Python and FastAPI on PostgreSQL, with swappable models per store: Claude by default, GPT as fallback, or a local Qwen.",
+          "Two model calls per turn, to understand and to reply. Code drives the conversation, and the order engine sets every price.",
+          "Hybrid menu search: pgvector embeddings plus trigram search, merged with reciprocal rank fusion.",
         ],
         resultsHeading: "Where it stands",
         figureHref: "#hero",
         outcomes: [
-          "Built and ready to sell, with a public demo live. Development continues as stores come on board.",
-          "Speech providers chosen through a bake-off on real Jordanian Arabic recordings.",
-          "Strict mypy, pytest, and an eval suite of YAML conversation scenarios replayed against the live model.",
+          "Built and ready to sell, with a public demo live.",
+          "Speech providers chosen by a bake-off on real Jordanian Arabic recordings.",
+          "An eval suite of conversation scenarios replayed against the live model, plus pytest and strict mypy.",
         ],
       },
       tech: [

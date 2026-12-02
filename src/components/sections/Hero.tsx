@@ -23,6 +23,7 @@ export function Hero() {
                 {portfolio.name}
               </span>
               <span className="mt-0.5 block text-base font-normal text-graphite">
+                {portfolio.dayRole.title}, {portfolio.dayRole.company}.{" "}
                 {portfolio.role.title},{" "}
                 <a
                   href={portfolio.role.url}

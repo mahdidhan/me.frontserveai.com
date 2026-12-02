@@ -2,7 +2,7 @@
 
 # Project: Mahdi Hamed — Personal Portfolio
 
-Single-page portfolio site for Mahdi Hamed: Founder & CEO of FrontServe AI (the lead story) and Software Architect at Wizard AI. Static content, no backend, no env vars. Deployed to Vercel from GitHub (`main`).
+Single-page portfolio site for Mahdi Hamed: Software Architect at Wizard AI and Founder & CEO of FrontServe AI. The audience is hiring managers and IT people, so the hero leads with him as an architect who ships; FrontServe AI is the showcase (hero diagram, first case file). Static content, no backend, no env vars. Deployed to Vercel from GitHub (`main`).
 
 Related docs (read when relevant):
 

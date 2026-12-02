@@ -112,22 +112,36 @@ function CaseFile({ project, index }: { project: Project; index: number }) {
       </p>
       <ProjectLinks project={project} />
       {study.diagram && (
-        <div className="mt-8 max-w-3xl">
-          <DiagramExplorer data={diagrams[study.diagram].explorer}>
-            <ArchitectureDiagram
-              diagram={diagrams[study.diagram]}
-              layout="tall"
-              animate={false}
-              className="sm:hidden"
-            />
-            <ArchitectureDiagram
-              diagram={diagrams[study.diagram]}
-              layout="wide"
-              animate={false}
-              className="hidden sm:block"
-            />
-          </DiagramExplorer>
-        </div>
+        <details className="group mt-6 max-w-3xl">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm text-cobalt underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="w-3 text-center group-open:hidden">
+              +
+            </span>
+            <span
+              aria-hidden
+              className="hidden w-3 text-center group-open:inline"
+            >
+              −
+            </span>
+            Show the architecture ({diagrams[study.diagram].explorer.figure})
+          </summary>
+          <div className="mt-4">
+            <DiagramExplorer data={diagrams[study.diagram].explorer}>
+              <ArchitectureDiagram
+                diagram={diagrams[study.diagram]}
+                layout="tall"
+                animate={false}
+                className="sm:hidden"
+              />
+              <ArchitectureDiagram
+                diagram={diagrams[study.diagram]}
+                layout="wide"
+                animate={false}
+                className="hidden sm:block"
+              />
+            </DiagramExplorer>
+          </div>
+        </details>
       )}
       {study.figureHref && (
         <p className="mt-3 text-sm">
@@ -209,7 +223,7 @@ function ShippedApps() {
               </span>
             </h4>
             <p className="mt-1 text-sm text-graphite">
-              “{app.meaning}” · {app.pricing} · since {app.released}
+              Arabic for “{app.meaning}”. {app.pricing}, since {app.released}.
             </p>
             <p className="mt-3">{app.description}</p>
             <ul className="mt-4 space-y-2 border-t border-rule pt-3 text-sm">
